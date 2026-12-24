@@ -23,10 +23,15 @@ h3,.printrow h2{font-size:clamp(1.7rem,2.22vw,2.48rem)}
 .bar,.brand,header nav,header nav a,.toolbar,.controls,.views,.actions,.btn,.sign,.carousel,.carousel button,.micro,.script,.crumb,.crumb a,.companion,.viewerbar,.viewerbar button,.viewerbar a,.printrow,.printid,.prhead,.foot{display:flex;align-items:center}
 .bar,.toolbar,.printrow,.prhead,.crumb,.foot{justify-content:space-between}
 header{border-bottom:1px solid var(--line)}
-.bar{height:clamp(76px,5.8vw,94px)}
+.bar{min-height:clamp(90px,6.5vw,104px);padding:14px 0;margin-left:auto;margin-right:auto;flex-wrap:wrap}
+.collection-home{display:block;max-width:100%;text-decoration:none}
+.collection-name{display:block;font:400 clamp(1.95rem,2.5vw,2.25rem)/1.06 var(--serif);letter-spacing:-.03em}
+.collection-tagline{display:block;margin-top:4px;font:400 .875rem/1.4 var(--body);color:var(--soft)}
+.collection-tagline span{white-space:nowrap}
 .brand{width:max-content;gap:16px;font-size:1.95rem;text-decoration:none;letter-spacing:-.035em}
 .brand img,.sign img{mix-blend-mode:multiply;filter:grayscale(.5)}
-header nav{gap:clamp(26px,3.1vw,60px);font-size:1rem}
+header nav{font-size:1rem}
+header .bar nav a + a{margin-left:clamp(26px,3.1vw,60px)}
 header nav a{position:relative;text-decoration:none;gap:9px;min-height:44px}
 header nav a:after,.carousel a:after{position:absolute;bottom:2px;left:0;width:100%;height:1px;background:var(--rust);content:"";transform:scaleX(0);transition:transform .2s}
 header nav a:hover:after,header nav a[aria-current]:after,.carousel a:hover:after{transform:scaleX(1)}
@@ -171,8 +176,8 @@ html:has(dialog[open]){overflow:hidden}
  .hero:after{background:linear-gradient(90deg,#071716c4,#07171655 65%,#111b1310),linear-gradient(0deg,#101911b0,transparent 32%)}
 }
 @media(max-width:680px){
- .bar{height:70px}.brand{font-size:1.55rem;gap:9px}.brand img{width:42px}
- header nav{font-size:.9rem;gap:1.15rem}header nav svg{display:none}
+ .brand{font-size:1.55rem;gap:9px}.brand img{width:42px}
+ header nav{font-size:.9rem}header nav svg{display:none}
  .wrap{width:90%}.gallery{grid-template-columns:1fr;gap:2.35rem}
  .caption{padding-top:1rem}.hero h1{font-size:clamp(2.6rem,11.4vw,4.6rem)}
  .hero p{font-size:clamp(1.15rem,4.85vw,1.7rem)}.script{font-size:2.05rem}
@@ -200,14 +205,21 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:510px){
  .brand{font-size:1.32rem;gap:6px}.brand img{width:36px}
- header nav{font-size:.875rem;gap:3.3vw}
+ header nav{font-size:.9rem}
  .toolbar{gap:.95rem}.controls{width:100%;justify-content:space-between}
  .views{border:0;gap:8px}.collection{padding-top:1.85rem}
  .list h3{font-size:1.32rem}.list .scene{font-size:.85rem}
  .banner{object-position:73% center}
  .cover{height:340px}.hero:after{background:linear-gradient(90deg,#081a18b5,rgba(7,22,20,.32)),linear-gradient(0deg,#141e1ad1,transparent 35%)}
 }
-@media(max-width:420px){.bar .brand{font-size:0;gap:0}.bar .brand img{width:45px}.hero p{font-size:5vw}.printrow .btn span{display:none}}
+@media(max-width:420px){.hero p{font-size:5vw}.printrow .btn span{display:none}}
+@media(max-width:760px){
+ .bar{flex-direction:column;align-items:flex-start;justify-content:center;min-height:0;padding:15px 0 4px}
+ .collection-name{font-size:1.875rem}
+ .collection-tagline{font-size:.8125rem;margin-top:3px;text-wrap:balance}
+ header nav{margin-top:5px;flex-wrap:wrap}
+ header .bar nav a + a{margin-left:clamp(1.125rem,6vw,2rem)}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(min-width:981px){
  .banner[data-art="06"]{width:61%;mask-image:linear-gradient(90deg,transparent,#000 18%)}
