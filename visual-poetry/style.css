@@ -20,7 +20,7 @@ h3,.printrow h2{font-size:clamp(1.7rem,2.22vw,2.48rem)}
 .wrap{width:min(88%,1440px);margin-inline:auto}
 .skip,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .skip:focus{clip-path:none;width:auto;height:auto;padding:.7em;background:white;z-index:10}
-.bar,.brand,header nav,header nav a,.toolbar,.controls,.views,.actions,.btn,.sign,.carousel,.carousel button,.micro,.script,.crumb,.crumb a,.companion,.viewerbar,.viewerbar button,.viewerbar a,.printrow,.printid,.prhead,.foot{display:flex;align-items:center}
+.bar,.brand,header nav,header nav a,.toolbar,.controls,.views,.actions,.btn,.sign,.carousel,.carousel button,.micro,.script,.crumb,.crumb a,.viewerbar,.viewerbar button,.viewerbar a,.printrow,.printid,.prhead,.foot{display:flex;align-items:center}
 .bar,.toolbar,.printrow,.prhead,.crumb,.foot{justify-content:space-between}
 header{border-bottom:1px solid var(--line)}
 .bar{min-height:clamp(90px,6.5vw,104px);padding:14px 0;margin-left:auto;margin-right:auto;flex-wrap:wrap}
@@ -64,12 +64,12 @@ select:hover{border-color:var(--ink)}
 .views svg{width:1.45rem;height:1.45rem}
 .views button[aria-pressed=true],.views button:hover{opacity:1}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.3rem clamp(18px,2vw,38px)}
-.tile,.printid,.pager a,.companion{text-decoration:none}
+.tile,.printid,.pager a{text-decoration:none}
 .gallery .tile[hidden]{display:none}
 .picture{overflow:hidden;background:#e2e5da;border-radius:3px}
 .picture img{width:100%;transition:transform .55s}
 @media(hover:hover){.tile:hover img{transform:scale(1.035)}}
-.tile:hover h3,.printid:hover h2,.pager a:hover strong,.companion:hover,.textlink:hover,.source:hover{color:var(--rust)}
+.tile:hover h3,.printid:hover h2,.pager a:hover strong,.textlink:hover,.source:hover{color:var(--rust)}
 .caption{padding-top:1.25rem}
 .micro{font:700 .775rem/1.5 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--rust);gap:.8rem}
 .micro span{display:flex;align-items:center;gap:.8rem;font-variant-numeric:tabular-nums}
@@ -136,9 +136,6 @@ h3,.printrow h2{margin:7px 0}
 .reflection{grid-area:3/1}
 .reflection h2{margin-top:2.25rem}
 .author{margin-top:.8rem;font:italic 1.5rem/1.2 var(--serif)}
-.companion{gap:1.25rem;max-width:32rem;margin-top:1.7rem;padding:1rem 0;border-block:1px solid var(--line);font:1.5rem/1.2 var(--serif)}
-.companion .micro{display:block;margin-bottom:.3rem}
-.companion svg{margin-left:auto}
 .pager{display:flex;justify-content:space-between;gap:2rem;margin-top:4.2rem;padding-block:2.5rem;border-top:1px solid var(--line)}
 .pager strong{display:block;font-size:1.75rem;margin:.5rem 0}
 .pager a:last-child{text-align:right}
@@ -201,7 +198,6 @@ html:has(dialog[open]){overflow:hidden}
  .left .actions{gap:1.3rem;margin-top:1rem}.size{display:none}
  .lines{font-size:clamp(1.1rem,4.95vw,1.45rem);line-height:2.55}
  .viewerbar{font-size:1.14rem;gap:6px}.viewerbar button,.viewerbar a{width:38px;height:38px}
- .companion{gap:.8rem;font-size:1.28rem}
 }
 @media(max-width:510px){
  .brand{font-size:1.32rem;gap:6px}.brand img{width:36px}
@@ -222,13 +218,13 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(min-width:981px){
- .banner[data-art="06"]{width:61%;mask-image:linear-gradient(90deg,transparent,#000 18%)}
- .banner[data-art="07"]{width:58%;object-position:50% 78%}
- .banner[data-art="08"]{width:61%;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+ .banner[data-art="04"]{width:61%;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+ .banner[data-art="05"]{width:58%;object-position:50% 78%}
+ .banner[data-art="06"]{width:61%;mask-image:linear-gradient(90deg,transparent,#000 24%)}
 }
 @media(max-width:680px){
- .banner[data-art="06"],.banner[data-art="08"]{object-position:10% center}
- .banner[data-art="07"]{object-position:50% 75%}
+ .banner[data-art="04"],.banner[data-art="06"]{object-position:10% center}
+ .banner[data-art="05"]{object-position:50% 75%}
  .carousel button{width:42px;height:42px}
  .gallery.list .tile[hidden]{display:none}
 }
