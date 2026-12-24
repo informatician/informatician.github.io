@@ -12,30 +12,79 @@
   font-display: swap;
 }
 
-.piece > .poem { min-width: 0; }
+/* Keep the print on the left and leave room for the longest lines of poetry. */
+@media screen and (min-width: 981px) {
+  .artwork .piece {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 4.5%;
+  }
+}
+.piece > .poem {
+  container-type: inline-size;
+  min-width: 0;
+  color: #122c25;
+}
 .poem .lines {
-  font-family: "Verse Nastaliq", "Noto Nastaliq Urdu", serif;
-  font-size: clamp(1.5625rem, 2.15vw, 2.375rem);
-  line-height: 2.55;
-  padding-block: .8em 1.05em;
-}
-.poem .lines span {
-  display: block;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-.poem .roman[lang] {
-  font: 400 1.125rem/1.85 "Verse Serif", Georgia, "Times New Roman", serif;
-  direction: ltr;
-  unicode-bidi: isolate;
-  text-align: left;
-  white-space: normal;
+  font: 400 1.875rem/2.5 "Verse Nastaliq", "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  font-synthesis: none;
   letter-spacing: normal;
-  word-spacing: .085em;
+  word-spacing: .055em;
+  padding-block: .62em .87em;
+  text-align: center;
+}
+.poem .lines span,
+.poem p > span {
+  display: block;
   word-break: normal;
   overflow-wrap: break-word;
   hyphens: none;
   text-wrap: balance;
+}
+.poem .lines span + span { margin-block-start: .14em; }
+.poem .roman[lang] {
+  font: 400 1.25rem/1.75 "Verse Serif", Georgia, "Times New Roman", serif;
+  letter-spacing: .012em;
+  word-spacing: .145em;
+  font-synthesis: none;
+  font-kerning: normal;
+}
+.poem .translation[lang] {
+  font: 400 1.125rem/1.65 var(--body);
+  color: var(--ink);
+}
+.poem p[dir], .poem .translation {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+.poem p > span {
+  padding-inline-start: 1em;
+  text-indent: -1em;
+}
+.poem .phrase {
+  display: inline-block;
+  max-width: 100%;
+  text-indent: 0;
+  vertical-align: top;
+}
+.poem p > span + span { margin-block-start: .24em; }
+.poem h2.micro { font-size: .8125rem; }
+@supports (font-size: 1cqi) {
+  /* Respect the width of the reading column and the reader's base text size. */
+  .poem .lines { font-size: clamp(1.6875rem, 7.68cqi, 2.375rem); }
+  .poem[data-print="01"] .lines { font-size: clamp(1.625rem, 6.24cqi, 2.375rem); }
+  .poem[data-print="05"] .lines { font-size: clamp(1.625rem, 6.88cqi, 2.375rem); }
+  .poem .roman[lang] { font-size: clamp(1.1875rem, 4.05cqi, 1.375rem); }
+}
+@media screen and (max-width: 480px) {
+  .poem .lines { margin-inline: -.57rem; word-spacing: normal; }
+  .poem .lines span + span { margin-block-start: .26em; }
+  .poem p > span + span { margin-block-start: .48em; }
+}
+
+/* Let very long English clauses reflow as a whole on phones. */
+@container (max-width: 23rem) {
+  .poem[data-print="02"] .translation .phrase { display: inline; }
 }
 .poem .rekhta {
   display: flex;
@@ -51,12 +100,6 @@
   min-height: 44px;
   font-size: 1rem;
   white-space: nowrap;
-}
-@media (max-width: 820px) {
-  .poem .lines { font-size: clamp(1.4375rem, 5.8vw, 2rem); }
-}
-@media (max-width: 480px) {
-  .poem .roman[lang] { font-size: 1.0625rem; line-height: 1.85; }
 }
 @media (max-width: 370px) {
   .rekhta .micro { width: 100%; }
