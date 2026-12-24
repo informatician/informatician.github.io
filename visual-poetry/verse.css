@@ -19,73 +19,87 @@
     column-gap: 4.5%;
   }
 }
-.piece > .poem {
-  container-type: inline-size;
+/* Each line is one continuous text run. Keep both scripts legible even if
+   the browser applies language-specific font and direction defaults. */
+#verse {
+  --read-scale: 1;
+  --urdu-size: 2.375rem;
+  --roman-size: 1.375rem;
   min-width: 0;
   color: #122c25;
+  container-type: inline-size;
 }
-.poem .lines {
-  font: 400 1.875rem/2.5 "Verse Nastaliq", "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+@media (max-width: 540px) {
+  #verse { --urdu-size: 2rem; --roman-size: 1.25rem; }
+}
+@supports (font-size: 1cqi) {
+  #verse .lines { --urdu-size: clamp(2rem, 7.6cqi, 2.875rem); }
+  #verse[data-print="03"] .lines { --urdu-size: clamp(2.0625rem, 8.85cqi, 3rem); }
+  #verse[data-print="05"] .lines { --urdu-size: clamp(2rem, 7.12cqi, 2.75rem); }
+  #verse .roman { --roman-size: clamp(1.25rem, 4.3cqi, 1.4375rem); }
+}
+#verse .lines, #verse .lines > span {
+  font: 400 calc(var(--urdu-size) * var(--read-scale))/2.38 "Verse Nastaliq", Urdu, "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif !important;
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  text-align: center !important;
   font-synthesis: none;
-  letter-spacing: normal;
-  word-spacing: .055em;
-  padding-block: .62em .87em;
-  text-align: center;
+  letter-spacing: normal !important;
+  word-spacing: normal;
 }
-.poem .lines span,
-.poem p > span {
-  display: block;
-  word-break: normal;
-  overflow-wrap: break-word;
-  hyphens: none;
-  text-wrap: balance;
+#verse .lines {
+  padding: .46em 0 .7em;
+  margin-top: 1rem;
 }
-.poem .lines span + span { margin-block-start: .14em; }
-.poem .roman[lang] {
-  font: 400 1.25rem/1.75 "Verse Serif", Georgia, "Times New Roman", serif;
-  letter-spacing: .012em;
-  word-spacing: .145em;
+#verse .lines > span { display: block; text-wrap: balance; }
+#verse .lines > span + span { margin-top: .25em; }
+#verse .roman, #verse .roman > bdo {
+  font: 400 calc(var(--roman-size) * var(--read-scale))/1.72 "Verse Serif", Georgia, "Times New Roman", serif !important;
+  direction: ltr !important;
+  unicode-bidi: isolate-override !important;
+  text-align: left !important;
+  letter-spacing: .01em;
+  word-spacing: .115em;
   font-synthesis: none;
-  font-kerning: normal;
 }
-.poem .translation[lang] {
-  font: 400 1.125rem/1.65 var(--body);
+#verse .translation[lang] {
+  font: 400 calc(1.125rem * var(--read-scale))/1.65 var(--body);
   color: var(--ink);
-}
-.poem p[dir], .poem .translation {
   direction: ltr;
   unicode-bidi: isolate;
   text-align: left;
 }
-.poem p > span {
-  padding-inline-start: 1em;
-  text-indent: -1em;
+#verse .roman > bdo, #verse .translation > span {
+  display: block;
+  padding-left: .85em;
+  text-indent: -.85em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: none;
 }
-.poem .phrase {
-  display: inline-block;
-  max-width: 100%;
-  text-indent: 0;
-  vertical-align: top;
+#verse p > * + * { margin-top: .31em; }
+#verse h2.micro { font-size: .8125rem; }
+#verse .size-tools:not([hidden]) {
+  display: flex; align-items: center; gap: .15rem;
+  border-top: 1px solid var(--line); margin-top: 1.35rem;
+  padding-top: .45rem; color: var(--ink);
 }
-.poem p > span + span { margin-block-start: .24em; }
-.poem h2.micro { font-size: .8125rem; }
-@supports (font-size: 1cqi) {
-  /* Respect the width of the reading column and the reader's base text size. */
-  .poem .lines { font-size: clamp(1.6875rem, 7.68cqi, 2.375rem); }
-  .poem[data-print="01"] .lines { font-size: clamp(1.625rem, 6.24cqi, 2.375rem); }
-  .poem[data-print="05"] .lines { font-size: clamp(1.625rem, 6.88cqi, 2.375rem); }
-  .poem .roman[lang] { font-size: clamp(1.1875rem, 4.05cqi, 1.375rem); }
+#verse .size-tools:not([hidden]) + .lines { border-top: none; margin-top: 0; padding-top: .15em; }
+.size-tools .micro { margin-right: auto; }
+.size-tools button {
+  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px;
+  font: 400 1.5rem/1 var(--body); border-radius: 5px;
 }
+.size-tools button[data-reset] { font-size: .95rem; min-width: 52px; font-variant-numeric: tabular-nums; }
+.size-tools button:hover:not(:disabled) { background: #ebeae1; }
+.size-tools button:disabled { opacity: .37; cursor: default; }
 @media screen and (max-width: 480px) {
-  .poem .lines { margin-inline: -.57rem; word-spacing: normal; }
-  .poem .lines span + span { margin-block-start: .26em; }
-  .poem p > span + span { margin-block-start: .48em; }
+  #verse .lines { margin-inline: -.5rem; }
+  #verse .lines > span + span { margin-top: .42em; }
+  #verse p > * + * { margin-top: .5em; }
 }
 
-/* Let very long English clauses reflow as a whole on phones. */
-@container (max-width: 23rem) {
-  .poem[data-print="02"] .translation .phrase { display: inline; }
-}
 .poem .rekhta {
   display: flex;
   align-items: center;

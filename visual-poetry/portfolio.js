@@ -72,3 +72,39 @@ if (viewer) {
     $('#verse').scrollIntoView({block:'start'});
   });
 }
+
+// Store only this reader's verse size on this device.
+(() => {
+  const verse = document.getElementById('verse');
+  const tools = verse?.querySelector('.size-tools');
+  if (!tools) return;
+  const smaller = tools.querySelector('[data-smaller]');
+  const reset = tools.querySelector('[data-reset]');
+  const larger = tools.querySelector('[data-larger]');
+  const key = 'manzar.verseSize';
+  const steps = [85, 100, 115, 130, 150, 175];
+  let index = 1;
+  function apply(i, save = false) {
+    index = i;
+    const percent = steps[i];
+    verse.style.setProperty('--read-scale', String(percent / 100));
+    reset.textContent = percent + '%';
+    reset.setAttribute('aria-label', 'Verse size ' + percent + ' percent. Reset to 100 percent');
+    smaller.disabled = i === 0;
+    larger.disabled = i === steps.length - 1;
+    if (save) { try { localStorage.setItem(key, String(percent)); } catch {} }
+  }
+  function restore() {
+    try {
+      const saved = steps.indexOf(Number(localStorage.getItem(key)));
+      if (saved >= 0) apply(saved);
+    } catch {}
+  }
+  smaller.addEventListener('click', () => apply(Math.max(0, index - 1), true));
+  reset.addEventListener('click', () => apply(1, true));
+  larger.addEventListener('click', () => apply(Math.min(steps.length - 1, index + 1), true));
+  window.addEventListener('pageshow', restore);
+  apply(index);
+  restore();
+  tools.hidden = false;
+})();
