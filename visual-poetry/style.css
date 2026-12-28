@@ -240,3 +240,13 @@ html:has(dialog[open]){overflow:hidden}
 .qr-area:hover,.qr-area:focus-visible{outline:2px solid var(--rust);border-radius:3px}
 #verse{scroll-margin-top:1.5rem}
 #verse:focus{outline:none}
+
+/* Keep the reflection and the riders in view as the banner narrows. */
+@media(min-width:981px){
+ .banner[data-art="07"]{width:62%;object-position:50% 45%;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+ .banner[data-art="08"]{width:60%;object-position:65% center;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+}
+@media(max-width:980px){
+ .banner[data-art="07"]{object-position:30% center}
+ .banner[data-art="08"]{object-position:8% center}
+}
