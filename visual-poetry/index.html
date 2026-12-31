@@ -9,7 +9,7 @@
 <meta property="og:description" content="Eight visual interpretations of Urdu poetry by Umar Ruhi, with the original Urdu, Roman Urdu, English translations, and personal notes."><meta property="og:image" content="https://informatician.github.io/visual-poetry/art/01.webp">
 <link rel="icon" href="art/ur.webp">
 <link rel="preload" href="fonts/regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css"><script src="portfolio.js" defer></script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="explore.css?v=16"><script src="portfolio.js?v=16" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
@@ -29,10 +29,222 @@
 <button aria-label="Previous featured artwork"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14.75 5.5 8.25 12l6.5 6.5"/></svg></button><button aria-label="Next featured artwork"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.25 5.5 15.75 12l-6.5 6.5"/></svg></button></div>
 </div></section>
 <section class="wrap collection" id="collection"><div class="toolbar"><h2>The Collection</h2>
-<div class="controls">
-<label class="filter"><select aria-label="Filter by poet"><option value="">All poets</option><option>Ahmad Faraz</option><option>Allama Iqbal</option><option>Behzad Lakhnavi</option><option>Faiz Ahmad Faiz</option><option>Gulzar</option><option>Sahir Ludhianvi</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+<div class="controls" id="browse" hidden>
+<div class="find" role="search">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+<input id="query" type="search" placeholder="Search the collection" aria-label="Search the collection" aria-describedby="search-info" dir="auto" autocomplete="off" spellcheck="false" maxlength="180">
+<span id="search-info" class="sr">Search by title, poet, Urdu or Roman Urdu verse, English translation, artist’s note, or descriptor.</span>
+<button id="erase" type="button" hidden aria-label="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+</div>
+<button type="button" id="filters" aria-expanded="false" aria-controls="options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg>Filters<span id="count"></span></button>
+<label class="filter sort"><select aria-label="Sort prints" id="order"><option value="original">Collection order</option><option value="reverse">Reverse order</option><option value="title">Title (A–Z)</option><option value="poet">Poet (A–Z)</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
 <div class="views" role="group" aria-label="Layout"><button title="Grid view" aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button><button title="List view" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg></button></div>
-</div></div><p class="sr" id="result" role="status"></p>
+</div></div>
+<div class="explore" id="options" hidden>
+<div id="facets" role="group" aria-label="Filter categories"></div>
+<div id="choices"></div>
+<p class="hint">Choose any number of options. A print must match at least one choice in each selected category.</p>
+</div>
+<div class="selection" id="selection" hidden>
+<p id="result" role="status" aria-atomic="true"></p>
+<div id="applied"></div>
+<button id="reset" type="button">Clear all</button>
+</div>
+<div id="empty" hidden><h3>No matching prints</h3><p>Try a different word or remove a filter.</p></div>
+<script id="collection-data" type="application/json">{
+ "01": {
+  "Mood": [
+   "Wistful",
+   "Peaceful"
+  ],
+  "Theme": [
+   "Letting go",
+   "Memory"
+  ],
+  "Imagery": [
+   "Paths",
+   "Water",
+   "Trees"
+  ],
+  "Artistic style": [
+   "Painterly realism"
+  ],
+  "text": [
+   "وہ افسانہ جسے انجام تک لانا نہ ہو ممکن اسے اک خوبصورت موڑ دے کر چھوڑنا اچھا",
+   "Woh afsāna jise anjām tak lānā na ho mumkin, Usse ik ḳhūbsūrat moṛ de kar chhoṛnā achchhā",
+   "When a story cannot reach a desired conclusion, Perhaps it is best to leave it at a beautiful turn.",
+   "Just as the lake comes into view through the trees, the path takes a turn and disappears into the forest. We can see quite a distance across the water and very little of the path beyond the bend. There’s something of an afsāna in a winding pathway through the hills. The story unfolds as we go along. The path continues somewhere beyond the bend, of course, but it’s perfectly okay to stop here for a while and enjoy the scenery. Sometimes, it’s only much later that we realize that the setting of the sun at that particular bend was, in fact, the closing of a chapter in our lives. A story may never reach the conclusion we had hoped for. And yet, in recalling where we left it, we may find some of the peace and tranquillity of that evening by the lake. Perhaps the bittersweet serenity of letting go gracefully lies in being able to hold two feelings at the same time. The pleasure of the view can last just as long as the sadness of leaving it."
+  ]
+ },
+ "02": {
+  "Mood": [
+   "Resolute",
+   "Reflective"
+  ],
+  "Theme": [
+   "Pursuit",
+   "Perseverance"
+  ],
+  "Imagery": [
+   "Mountains",
+   "Paths",
+   "Mist"
+  ],
+  "Artistic style": [
+   "Atmospheric realism"
+  ],
+  "text": [
+   "نہیں نگاہ میں منزل تو جستجو ہی سہی نہیں وصال میسر تو آرزو ہی سہی",
+   "Nahīñ nigāh meñ manzil to justujū hī sahī, Nahīñ visāl mayassar to aarzū hī sahī",
+   "If the destination remains beyond my sight, let there still be pursuit. If union remains beyond my reach, let there still be longing.",
+   "A little golden light filters through the clouds and falls on the stretch of trail just ahead of the trekker. Further up, the trail disappears into the mist. With the summit concealed from view, it’s difficult to tell how much of the ascent still lies ahead. Perhaps it’s that patch of light, just a little way ahead of him, that keeps drawing him up the mountain. There’s a gentle concession to circumstances in Faiz’s hī sahī. We may well have to accept the possibility that what we seek will forever remain unattainable. And yet, the very act of seeking can sustain us. The trekker’s continuing ascent gives us some sense of the justujū in the first line. In the second, there’s aarzū. When we can’t be with someone, perhaps even the longing to be with them can sustain us. There’s a certain modesty in the commitment to continue seeking. Sometimes it amounts to making the same choice today that we made yesterday, with just as much uncertainty about where it might lead."
+  ]
+ },
+ "03": {
+  "Mood": [
+   "Restless",
+   "Nostalgic"
+  ],
+  "Theme": [
+   "Impermanence",
+   "Life transitions"
+  ],
+  "Imagery": [
+   "Railways",
+   "Footprints",
+   "Clocks"
+  ],
+  "Artistic style": [
+   "Painterly realism"
+  ],
+  "text": [
+   "وقت رہتا نہیں کہیں ٹک کر عادت اس کی بھی آدمی سی ہے",
+   "Waqt rahtā nahīñ kahīñ ṭik kar, Ādat is kī bhī ādmī sī hai",
+   "Time never stands still for long, It has such human habits, after all.",
+   "A man walks along a railway platform, a suitcase in hand. It’s hard to tell whether he’s just stepped off the train or is about to board it. For a little while, the wet footprints on the platform tell us where he’s been. We may spend only a few minutes at a station, just long enough to get off one train and board another. By the time the platform dries, there’ll be little to suggest we were ever there. In Gulzar’s verse, time seems to share a rather human habit. We can be quite restless ourselves. At times, we’ve barely settled into one place before we begin to think of moving on to something else. As with the traveller on the platform, it’s often hard to tell whether we’re arriving at a new juncture in our lives or leaving one of life’s stations. Quite often, we’re doing both. Some of our experiences and relationships are fleeting. Even as we leave traces of our presence behind, we carry traces of one another with us."
+  ]
+ },
+ "04": {
+  "Mood": [
+   "Hopeful",
+   "Reflective"
+  ],
+  "Theme": [
+   "Contribution",
+   "Legacy"
+  ],
+  "Imagery": [
+   "Lamps",
+   "Architecture",
+   "Streets"
+  ],
+  "Artistic style": [
+   "Painterly realism"
+  ],
+  "text": [
+   "شکوۂ ظلمتِ شب سے تو کہیں بہتر تھا اپنے حصے کی کوئی شمع جلاتے جاتے",
+   "Shikva-e-zulmat-e-shab se to kahīñ behtar thā Apne hisse kī koī sham'a jalāte jaate",
+   "Far better than lamenting the darkness of the night, Would have been to light our share of candles along the way.",
+   "A solitary lamplighter makes his way down a street in old Lahore that gradually disappears into darkness. Someone coming down that street a little later will have the benefit of the lamps he’s lit along the way. Just above him, the light from one of those lamps falls on the intricate woodwork of a balcony. In lighting the way for others, we might also get to see some of the beauty of our own surroundings that would otherwise have gone unnoticed. In Faraz’s apne hisse kī, there’s the idea of each of us doing our own share. How much that amounts to may depend on what lies within our capacity. It needn’t depend on whether someone else has done theirs. Given the immensity of the darkness around us, it’s easy to underestimate the importance of a little light. Someone following us may well be inspired to light a lamp of their own. Collectively, these seemingly insignificant individual acts begin to transform the entire landscape. Perhaps part of the legacy we leave behind is in the knowledge, kindness, wisdom, and hope we pass on from one generation to the next. One flame can kindle another while retaining its own light."
+  ]
+ },
+ "05": {
+  "Mood": [
+   "Tender",
+   "Nostalgic"
+  ],
+  "Theme": [
+   "Memory",
+   "Solace"
+  ],
+  "Imagery": [
+   "Gardens",
+   "Flowers",
+   "Swings"
+  ],
+  "Artistic style": [
+   "Atmospheric realism"
+  ],
+  "text": [
+   "رات یوں دل میں تری کھوئی ہوئی یاد آئی جیسے ویرانے میں چپکے سے بہار آ جائے جیسے صحراؤں میں ہولے سے چلے بادِ نسیم جیسے بیمار کو بے وجہ قرار آ جائے",
+   "Rāt yūñ dil meñ terī khoī huī yād āī Jaise vīrāne meñ chupke se bahār ā jāʼe, Jaise sehrāoñ meñ haule se chale bād-e-nasīm, Jaise bīmār ko be-vajah qarār ā jāʼe",
+   "Last night, your long-lost memory returned to my heart, Like spring quietly appearing into a wilderness, Like a gentle breeze wandering through the desert, Like a weary soul finding comfort for no apparent reason.",
+   "Someone sat in that swing some time ago. The courtyard looks as though no one has visited it in years. The jasmine is in bloom, and a few of the flowers have fallen on the empty seat. We may well have such courtyards in our hearts, once occupied by someone and seldom visited, even by us. Every so often, quite unexpectedly, we find solace in remembering someone whose memory had gradually faded into the background of our lives. In Faiz’s verse, spring slips into a wilderness, chupke se, and a breeze moves through the desert, haule se. Perhaps part of the solace of remembrance lies in its arrival without being summoned. There can be something inexplicably healing about nostalgia. For a little while, the warmth of a cherished memory can transform our wilderness into a beautiful garden."
+  ]
+ },
+ "06": {
+  "Mood": [
+   "Hopeful",
+   "Melancholic"
+  ],
+  "Theme": [
+   "Hope",
+   "Impermanence"
+  ],
+  "Imagery": [
+   "Birds",
+   "Water",
+   "Benches"
+  ],
+  "Artistic style": [
+   "Atmospheric realism"
+  ],
+  "text": [
+   "دل ناامید تو نہیں ناکام ہی تو ہے لمبی ہے غم کی شام مگر شام ہی تو ہے",
+   "Dil nā-umīd to nahīñ nākām hī to hai, Lambī hai ġham kī shām magar shām hī to hai",
+   "The heart has known defeat, yet it remains hopeful, Long is the evening of sorrow, but it is only an evening.",
+   "Even after the sun has disappeared below the horizon, there’s a narrow band of lingering light in the distance. Heavy clouds occupy much of the sky. Against that little bit of light, we can still make out a flock of birds on their way home. By the time the last of the birds disappears from view, a little of that long evening will have passed. There’s a certain casual reassurance in Faiz’s hī to hai, almost as though we were sitting with someone who knew just how long an evening of sorrow could be. Somewhere in the course of that conversation comes the gentle reminder that it’s only an evening. There’s a similar reassurance in the first line. We may have failed in something we set out to do. Failure is an outcome. Hopelessness is a state of mind that we don’t have to surrender to. We may come home empty-handed at the end of the day and still go ahead and make plans for tomorrow. Perhaps that’s how we give expression to hope, in that small act of faith."
+  ]
+ },
+ "07": {
+  "Mood": [
+   "Reflective",
+   "Wondering"
+  ],
+  "Theme": [
+   "Self-discovery",
+   "Journeys"
+  ],
+  "Imagery": [
+   "Reflections",
+   "Mountains",
+   "Roads"
+  ],
+  "Artistic style": [
+   "Symbolic realism"
+  ],
+  "text": [
+   "ڈھونڈتا پھرتا ہوں میں اقبالؔ اپنے آپ کو آپ ہی گویا مسافر آپ ہی منزل ہوں میں",
+   "Ḍhūñḍtā phirtā hūñ maiñ Iqbāl apne aap ko, Aap hī goyā musāfir aap hī manzil hūñ maiñ",
+   "I keep wandering in search of myself, Iqbal, As if I am both the traveller and the destination.",
+   "The changing landscape merges with the traveller’s reflection in the train window, suggesting that the person he seeks has accompanied him throughout his journey. The winding road through the mountains and the village eventually converges with the traveller himself. Here, in the train window, the musāfir and the manzil become one. The mountains visible through his silhouette suggest that the landscapes we traverse and the experiences we accumulate become part of who we are. His reflection remains indistinct, much as our understanding of ourselves remains incomplete. In trying to understand ourselves, we may travel considerable distances over the course of our lives. Perhaps it’s this innate quest for identity that makes life itself a journey of self-discovery. There’s a certain paradox in travelling so far in search of what lies within us. Through introspection, we may come to the tentative realization that the seeker and the sought are one and the same. Iqbal’s goyā seems to capture that moment of emerging recognition."
+  ]
+ },
+ "08": {
+  "Mood": [
+   "Wistful",
+   "Peaceful"
+  ],
+  "Theme": [
+   "Pursuit",
+   "Freedom"
+  ],
+  "Imagery": [
+   "Horses",
+   "Gates",
+   "Roads"
+  ],
+  "Artistic style": [
+   "Painterly realism"
+  ],
+  "text": [
+   "اے رہبرِ کامل چلنے کو تیار تو ہوں پر یاد رہے اس وقت مجھے بھٹکا دینا جب سامنے منزل آ جائے",
+   "Ai rahbar-e-kāmil chalne ko tayyār to hūñ par yaad rahe, Uss waqt mujhe bhaṭkā denā jab sāmne manzil ā jāʼe",
+   "O perfect guide, I am ready to set forth, but do remember, To lead me astray the moment my destination comes into view.",
+   "After a long journey through an arid landscape, the two riders come to a fork in the road. Just ahead of them are the welcoming gates of a magnificent city. The guide has already steered his horse away from the gates and is making his way along the city walls. There’s a certain wistfulness in the traveller’s glance towards the open gates. His head is turned ever so slightly in their direction, even as he willingly follows his guide. The destination is within sight, the path towards it remains unobstructed, and yet the two travellers choose to continue wandering. There’s a sense of freedom and serenity in that choice. There’s a curious paradox in asking a rahbar-e-kāmil, a consummate guide, to lead us astray. Even before setting out, the traveller seems to have given some thought to the moment of arrival. He appears to recognize that something precious might be lost upon reaching his destination. The pursuit of something we hold dear can give meaning and purpose to our existence. Reaching our destination may well bring an unwelcome conclusion to an otherwise cherished journey. Perhaps the traveller has grown so fond of his guide’s companionship that he simply wishes the journey to continue."
+  ]
+ }
+}</script>
 <div class="gallery"><a class="tile" href="01/index.html" data-poet="Sahir Ludhianvi">
 <div class="picture"><img width="702" height="468" src="art/01-sm.webp" srcset="art/01-sm.webp 702w, art/01.webp 1404w" sizes="(max-width:680px) 91vw,(max-width:980px) 44vw,30vw" alt="A forest trail bends beside a lake at sunset." loading="eager"></div>
 <div class="caption"><div class="micro"><span>01</span>Sahir Ludhianvi</div>

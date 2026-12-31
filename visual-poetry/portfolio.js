@@ -16,28 +16,159 @@ if (hero) {
     caption.href = id + '/index.html';
   }
   document.querySelectorAll('.carousel button').forEach((btn,i) => btn.addEventListener('click', () => changeSlide(i ? 1 : -1)));
-  const select = $('select'), gallery = $('.gallery'), layout = document.querySelectorAll('.views button');
-  function update(listMode) {
-    const poet = select.value;
-    let count = 0;
-    for(const tile of gallery.children){
-      tile.hidden = Boolean(poet && tile.dataset.poet !== poet);
-      if (!tile.hidden) count++;
-    }
-    $('#result').textContent = count + (count === 1 ? ' print' : ' prints') + (poet ? ' with poetry by '+poet : '');
-    gallery.classList.toggle('list',listMode);
-    layout.forEach((b,i) => b.setAttribute('aria-pressed',String(!!i === listMode)));
-    try { sessionStorage.setItem('mkhGallery',JSON.stringify({poet,listMode})); } catch {}
-  }
-  select.addEventListener('change', () => update(gallery.classList.contains('list')));
-  layout.forEach((button,i) => button.addEventListener('click',() => update(!!i)));
-  window.addEventListener('pageshow', () => {
-    let state;
-    try {state = JSON.parse(sessionStorage.getItem('mkhGallery'))} catch {}
-    select.value = state?.poet || '';
-    if (select.selectedIndex < 0) select.selectedIndex=0;
-    update(!!state?.listMode);
+  // Keep the gallery readable even when scripting is unavailable.
+  const data = JSON.parse($('#collection-data').textContent);
+  const gallery = $('.gallery'), viewButtons = [...document.querySelectorAll('.views button')];
+  const field = $('#query'), sort = $('#order'), toggle = $('#filters'), panel = $('#options');
+  const groups = ['Poet', 'Mood', 'Theme', 'Imagery', 'Artistic style'];
+  const selections = new Map(groups.map(key => [key, new Set()]));
+  const storageKey = 'mkh.gallery.v2';
+  const collate = new Intl.Collator('en-CA', {sensitivity:'base',numeric:true});
+  const normal = text => text.normalize('NFKD').toLowerCase()
+    .replace(/[\p{M}\u0640\u200b-\u200f\ufeff]/gu, '')
+    .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ةۀ]/g,'ہ')
+    .replace(/[٠-٩۰-۹]/g, c => String(c.charCodeAt(0) & 15))
+    .replace(/['’‘ʼʻ]/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const works = [...gallery.children].map((tile, rank) => {
+    const code = tile.querySelector('.micro span').textContent;
+    const title = tile.querySelector('h3').textContent, poet = tile.dataset.poet;
+    const {text,...attributes} = data[code];
+    attributes.Poet = [poet];
+    const search = normal([code, title, tile.querySelector('.scene').textContent, tile.querySelector('img').alt,
+      poet, ...Object.values(attributes).flat(), ...text].join(' '));
+    return {tile,rank,code,title,poet,attributes,search};
   });
+  const button = (text, parent) => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.textContent = text; parent.append(el); return el;
+  };
+  let listMode = false, active = 'Poet';
+  const controls = new Map();
+  const values = key => [...new Set(works.flatMap(w => w.attributes[key]))].sort(collate.compare);
+  function show(key) {
+    active = key;
+    controls.forEach(({heading,box}, group) => {
+      heading.setAttribute('aria-pressed', String(group === active));
+      box.hidden = group !== active;
+    });
+  }
+  function expand(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    if (open) show(active);
+  }
+  groups.forEach((key,i) => {
+    const heading = button(key,$('#facets'));
+    const box = document.createElement('div');
+    box.id = 'choices-'+i; box.setAttribute('role','group'); box.setAttribute('aria-label',key);
+    heading.setAttribute('aria-controls',box.id);
+    heading.addEventListener('click', () => {show(key); save();});
+    $('#choices').append(box);
+    const items = values(key).map(value => {
+      const el = button(value,box);
+      el.addEventListener('click', () => {
+        const picked = selections.get(key);
+        if(picked.has(value)) picked.delete(value); else picked.add(value);
+        update();
+      });
+      return {el,value};
+    });
+    controls.set(key,{heading,box,items});
+  });
+  function save(){
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify({
+        listMode, order:sort.value, q:field.value, active, open:!panel.hidden,
+        picks:Object.fromEntries(groups.map(k=>[k,[...selections.get(k)]]))
+      }));
+    } catch {}
+  }
+  function update() {
+    const tokens = normal(field.value).split(' ').filter(Boolean);
+    const matching = works.filter(w => tokens.every(t => /^\d+$/.test(t)
+      ? Number(w.code) === Number(t) || w.search.split(' ').includes(t)
+      : w.search.includes(t)));
+    const passes = (w,skip) => groups.every(key => {
+      const choices = selections.get(key);
+      return key === skip || !choices.size || w.attributes[key].some(v => choices.has(v));
+    });
+    const accepted = new Set(matching.filter(w=>passes(w)));
+    const order = sort.value;
+    const sorted = [...works].sort((a,b) => {
+      if(order === 'reverse') return b.rank-a.rank;
+      if(order === 'poet' || order === 'title') return collate.compare(a[order],b[order]) || a.rank-b.rank;
+      return a.rank-b.rank;
+    });
+    sorted.forEach((w,i) => {
+      w.tile.hidden = !accepted.has(w);
+      if(gallery.children[i] !== w.tile) gallery.insertBefore(w.tile,gallery.children[i] || null);
+    });
+    gallery.classList.toggle('list',listMode);
+    viewButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===listMode)));
+    const applied=$('#applied');
+    applied.replaceChildren();
+    controls.forEach(({heading,items},key)=>{
+      const selected=selections.get(key);
+      heading.textContent=key+(selected.size?' ('+selected.size+')':'');
+      const context = matching.filter(w=>passes(w,key));
+      items.forEach(({el,value})=>{
+        const picked=selected.has(value);
+        const n=context.filter(w=>w.attributes[key].includes(value)).length;
+        el.setAttribute('aria-pressed',String(picked));
+        el.dataset.matches=String(n);
+        el.title=n+' matching '+(n===1?'print':'prints');
+        if(picked){
+          const chip=button(value, applied);
+          chip.setAttribute('aria-label','Remove '+key.toLowerCase()+' filter, '+value);
+          chip.addEventListener('click',()=>{
+            selected.delete(value);update();
+            (applied.querySelector('button') || toggle).focus();
+          });
+        }
+      });
+    });
+    const num=applied.childElementCount, size=accepted.size;
+    $('#count').textContent=num?' ('+num+')':'';
+    $('#erase').hidden = !field.value;
+    $('#selection').hidden = !field.value && !num && panel.hidden;
+    $('#reset').hidden = !field.value && !num;
+    $('#empty').hidden = size!==0;
+    $('#result').textContent = size===works.length ? size+' prints' : size+' of '+works.length+' prints';
+    save();
+  }
+  function restore(){
+    let state;
+    try {state=JSON.parse(sessionStorage.getItem(storageKey));} catch {}
+    if(state && typeof state === 'object'){
+      field.value=typeof state.q==='string' ? state.q.slice(0,180) : '';
+      sort.value=['original','reverse','title','poet'].includes(state.order)?state.order:'original';
+      listMode=!!state.listMode;
+      active=groups.includes(state.active)?state.active:'Poet';
+      groups.forEach(key=>{
+        const saved=state.picks?.[key];
+        selections.set(key,new Set(Array.isArray(saved)?values(key).filter(v=>saved.includes(v)):[]));
+      });
+      expand(!!state.open);
+    }
+    update();
+  }
+  toggle.addEventListener('click',()=>{expand(panel.hidden);update();});
+  panel.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){expand(false);toggle.focus();update();}
+  });
+  $('#erase').addEventListener('click',()=>{field.value='';field.focus();update();});
+  $('#reset').addEventListener('click',()=>{
+    field.value=''; selections.forEach(s=>s.clear());update();
+    (panel.hidden?field:controls.get(active).heading).focus({preventScroll:true});
+  });
+  field.addEventListener('input',update);
+  field.addEventListener('keydown',e=>{if(e.key==='Escape'){field.value='';update();}});
+  sort.addEventListener('change',update);
+  viewButtons.forEach((b,i)=>b.addEventListener('click',()=>{listMode=!!i;update();}));
+  $('#browse').hidden=false;
+  restore();
+  window.addEventListener('pageshow',e=>{if(e.persisted)restore();});
+
 }
 const viewer = $('dialog');
 if (viewer) {
